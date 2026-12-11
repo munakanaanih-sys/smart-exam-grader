@@ -135,6 +135,13 @@ input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid v
         <label class="f"><span id="l-scan"></span><select id="scan"></select></label>
         <label class="f"><span id="l-sign"></span><input type="text" id="sign"></label>
       </div>
+      <div id="es-wrap" style="margin-top:12px;border-top:1px solid var(--line);padding-top:10px">
+        <label class="chk"><input type="checkbox" id="hasEssay"><span id="l-hasEssay"></span></label>
+        <div class="grid" id="es-extra" style="display:none">
+          <label class="f"><span id="l-essayQ"></span><input type="text" id="essayQ"></label>
+          <label class="f"><span id="l-essayPts"></span><input type="number" id="essayPts" min="1"></label>
+        </div>
+      </div>
       <div class="err" id="e-setup"></div>
     </div>
   </section>
@@ -251,7 +258,7 @@ ar:{dir:'rtl',title:'مصحح الامتحانات الذكي',badge:'مركزة
  hdH:'رأس امتحان بدون اسم',hdHint:'انسخ/ي هذا السطر إلى رأس الامتحان القادم وأسفل كل صفحة، بدل خانة الاسم. الرقم ثابت لكل طالب/ة طوال السنة، والقائمة عندك فقط.',
  hdBox:'رقم الطالب/ة: ______        الصف: ______        التاريخ: ______\n(اكتب/ي رقمك فقط، دون اسم، على كل صفحة)',copy:'نسخ',copied:'تم النسخ ✓',
  stH:'إعداد الامتحان',stHint:'هذه المعطيات تدخل كل البرومبتات. لا تكتب/ي فيها أسماء طلاب.',
- subj:'الموضوع',grade:'الصف',etitle:'عنوان الامتحان أو الوحدة',total:'العلامة الكلية',count:'عدد الامتحانات',pages:'عدد الصفحات في كل امتحان',elang:'لغة الامتحان',rlang:'لغة تقرير العلامات (الملف التلخيصي)',rlTxt:'اكتب التقرير كله باللغة: ',nlang:'لغة ملاحظات الطالب/ة',scan:'نوع الملف',sign:'التوقيع في صفحة الملاحظات',
+ subj:'الموضوع',grade:'الصف',etitle:'عنوان الامتحان أو الوحدة',total:'العلامة الكلية',count:'عدد الامتحانات',pages:'عدد الصفحات في كل امتحان',elang:'لغة الامتحان',hasEssay:'الامتحان يشمل سؤال تعبير كتابي (يُصحَّح بمقياس التعبير)',essayQ:'رقم سؤال التعبير',essayPts:'علامة سؤال التعبير',essayLine:(q,p)=>`سؤال التعبير هو السؤال ${q} (${p} علامة): يُصحَّح حسب المقياس التالي، والأوزان نسبة من علامة هذا السؤال فقط. بقية الأسئلة تُصحَّح حسب القواعد أعلاه.`,rlang:'لغة تقرير العلامات (الملف التلخيصي)',rlTxt:'اكتب التقرير كله باللغة: ',nlang:'لغة ملاحظات الطالب/ة',scan:'نوع الملف',sign:'التوقيع في صفحة الملاحظات',
  signPh:'معلمة الموضوع: ...',
  S:{physics:'فيزياء',chemistry:'كيمياء',biology:'بيولوجيا',science:'علوم',math:'رياضيات',arabic:'لغة عربية',hebrew:'لغة عبرية',english:'لغة إنجليزية',history:'تاريخ / مدنيات',essay_ar:'تعبير كتابي – عربي',essay_he:'تعبير كتابي – عبري',essay_en:'تعبير كتابي – إنجليزي',other:'موضوع آخر'},
  L:{ar:'العربية',he:'العبرية',en:'الإنجليزية'},SC:{scan:'مسح ضوئي (سكانر)',photo:'صور من الهاتف'},
@@ -306,7 +313,7 @@ he:{dir:'rtl',title:'בודק המבחנים החכם',badge:'רכזת הערכ�
  hdH:'כותרת מבחן ללא שם',hdHint:'העתק/י שורה זו לראש המבחן הבא ולתחתית כל עמוד, במקום שדה השם. המספר קבוע לכל תלמיד/ה לאורך השנה, והרשימה נשארת אצלך.',
  hdBox:'מספר תלמיד/ה: ______        כיתה: ______        תאריך: ______\n(כתוב/כתבי רק את המספר, בלי שם, בכל עמוד)',copy:'העתקה',copied:'הועתק ✓',
  stH:'הגדרת המבחן',stHint:'הנתונים נכנסים לכל הפרומפטים. אל תכתוב/י כאן שמות תלמידים.',
- subj:'מקצוע',grade:'כיתה',etitle:'שם המבחן או היחידה',total:'ציון מרבי',count:'מספר מבחנים',pages:'עמודים בכל מבחן',elang:'שפת המבחן',rlang:'שפת דוח הציונים (קובץ הסיכום)',rlTxt:'כתוב את כל הדוח בשפה: ',nlang:'שפת ההערות לתלמיד/ה',scan:'סוג הקובץ',sign:'חתימה בעמוד ההערות',
+ subj:'מקצוע',grade:'כיתה',etitle:'שם המבחן או היחידה',total:'ציון מרבי',count:'מספר מבחנים',pages:'עמודים בכל מבחן',elang:'שפת המבחן',hasEssay:'המבחן כולל שאלת הבעה בכתב (נבדקת לפי מחוון ההבעה)',essayQ:'מספר שאלת ההבעה',essayPts:'ניקוד שאלת ההבעה',essayLine:(q,p)=>`שאלת ההבעה היא שאלה ${q} (${p} נקודות): נבדקת לפי המחוון הבא, והמשקלות הם אחוזים מניקוד השאלה הזו בלבד. שאר השאלות נבדקות לפי הכללים למעלה.`,rlang:'שפת דוח הציונים (קובץ הסיכום)',rlTxt:'כתוב את כל הדוח בשפה: ',nlang:'שפת ההערות לתלמיד/ה',scan:'סוג הקובץ',sign:'חתימה בעמוד ההערות',
  signPh:'מורה המקצוע: ...',
  S:{physics:'פיזיקה',chemistry:'כימיה',biology:'ביולוגיה',science:'מדעים',math:'מתמטיקה',arabic:'ערבית',hebrew:'עברית',english:'אנגלית',history:'היסטוריה / אזרחות',essay_ar:'הבעה בכתב – ערבית',essay_he:'הבעה בכתב – עברית',essay_en:'הבעה בכתב – אנגלית',other:'מקצוע אחר'},
  L:{ar:'ערבית',he:'עברית',en:'אנגלית'},SC:{scan:'סריקה (סורק)',photo:'צילומים מהטלפון'},
@@ -361,7 +368,7 @@ en:{dir:'ltr',title:'Smart Exam Grader',badge:'Assessment coordinator — Muna M
  hdH:'Exam header without a name',hdHint:'Copy this line to the top of your next exam and the bottom of every page, instead of the name field. Each student keeps the same number all year; the list stays with you.',
  hdBox:'Student number: ______        Class: ______        Date: ______\n(Write only your number, no name, on every page)',copy:'Copy',copied:'Copied ✓',
  stH:'Exam setup',stHint:'These details go into every prompt. Do not type student names here.',
- subj:'Subject',grade:'Class',etitle:'Exam or unit title',total:'Full marks',count:'Number of exams',pages:'Pages per exam',elang:'Exam language',rlang:'Grade report language (class summary)',rlTxt:'Write the whole report in: ',nlang:'Student notes language',scan:'File type',sign:'Signature on the notes page',
+ subj:'Subject',grade:'Class',etitle:'Exam or unit title',total:'Full marks',count:'Number of exams',pages:'Pages per exam',elang:'Exam language',hasEssay:'The exam includes a writing question (graded with the writing rubric)',essayQ:'Writing question number',essayPts:'Writing question marks',essayLine:(q,p)=>`The writing question is question ${q} (${p} marks): grade it with the rubric below; the weights are percentages of this question's marks only. Grade the other questions with the rules above.`,rlang:'Grade report language (class summary)',rlTxt:'Write the whole report in: ',nlang:'Student notes language',scan:'File type',sign:'Signature on the notes page',
  signPh:'Subject teacher: ...',
  S:{physics:'Physics',chemistry:'Chemistry',biology:'Biology',science:'Science',math:'Mathematics',arabic:'Arabic',hebrew:'Hebrew',english:'English',history:'History / Civics',essay_ar:'Writing – Arabic',essay_he:'Writing – Hebrew',essay_en:'Writing – English',other:'Other subject'},
  L:{ar:'Arabic',he:'Hebrew',en:'English'},SC:{scan:'Scanned',photo:'Phone photos'},
@@ -467,7 +474,8 @@ function renderRules(){
  const t=T[lang],g=group();if(!ruleOn)defaultRules();
  $('rules').innerHTML=RULES.filter(r=>r[2]==='all'||r[2].includes(g)).map(r=>`<label class="chk"><input type="checkbox" data-rule="${r[0]}" ${ruleOn[r[0]]?'checked':''}><span>${esc(ruleText(r[0]))}</span></label>`).join('');
  renderCW();
- $('rubric-card').style.display=g==='essay'?'block':'none';
+ const he=g!=='essay'&&$('hasEssay').checked;$('es-wrap').style.display=g==='essay'?'none':'block';$('es-extra').style.display=he?'grid':'none';
+ $('rubric-card').style.display=(g==='essay'||he)?'block':'none';
  const w=load('rubric',null)||Object.fromEntries(RUBRIC);
  $('rubric').innerHTML='<div class="grid">'+RUBRIC.map(r=>`<label class="f"><span>${esc(t.RB[r[0]])}</span><input type="number" data-rb="${r[0]}" value="${Number(w[r[0]])||0}"></label>`).join('')+'</div>';
  rbSum();
@@ -496,13 +504,15 @@ function buildPrompt(){
  if(n.count)lines.push(`- ${t.count}: ${n.count}`);if(n.pages)lines.push(`- ${t.pages}: ${n.pages}`);
  lines.push('',P.rules+':');RULES.forEach(r=>{if(ruleOn[r[0]]&&(r[2]==='all'||r[2].includes(g)))lines.push('- '+ruleText(r[0]))});
  if(g==='essay'){const o=rbVals();lines.push('',P.rubric+':');RUBRIC.forEach(r=>lines.push(`- ${t.RB[r[0]]}: ${o[r[0]]}%`))}
+ else if($('hasEssay').checked){const o=rbVals();lines.push('',P.rubric+':',t.essayLine($('essayQ').value.trim()||'؟',$('essayPts').value||'؟'));RUBRIC.forEach(r=>lines.push(`- ${t.RB[r[0]]}: ${o[r[0]]}%`))}
  const cu=$('custom').value.trim();if(cu){lines.push('',P.custom+':');cu.split('\n').filter(Boolean).forEach(l=>lines.push('- '+l.trim()))}
  const b=P.body[stage];lines.push('',typeof b==='function'?b(n):b);
  if(stage===1||stage===3)lines.push(t.rlTxt+t.L[$('rlang').value]+'.');
  return lines.join('\n');
 }
 function missing(){
- const t=T[lang],m=[];if(!$('grade').value.trim())m.push(t.grade);if(!$('total').value)m.push(t.total);
+ const t=T[lang],m=[];if(!$('grade').value.trim())m.push(t.grade);
+ if(group()!=='essay'&&$('hasEssay').checked){if(!$('essayQ').value.trim())m.push(t.essayQ);if(!$('essayPts').value)m.push(t.essayPts)}if(!$('total').value)m.push(t.total);
  if(stage===1){if(!$('count').value)m.push(t.count);if(!$('pages').value)m.push(t.pages)}
  if(stage===2){if(!state.from)m.push(t.from);if(!state.to)m.push(t.to);if(!$('sign').value.trim())m.push(t.sign)}
  if(stage===4){if(!state.folder)m.push(t.folder);if(!$('sign').value.trim())m.push(t.sign)}
@@ -577,7 +587,7 @@ function applyLang(l){
  const cur=Number(load('tab',0))||0;
  $('tabs').innerHTML=t.tabs.map((x,i)=>`<button data-tab="${i}" class="${i===cur?'on':''}">${esc(x)}</button>`).join('');
  [['pv-h','pvH'],['pv-hint','pvHint'],['pv1-t','pv1'],['pv2-t','pv2'],['pv3-t','pv3'],['pv4-t','pv4'],['hd-h','hdH'],['hd-hint','hdHint'],['hd-box','hdBox'],['hd-copy','copy'],
-  ['st-h','stH'],['st-hint','stHint'],['l-subj','subj'],['l-grade','grade'],['l-title','etitle'],['l-total','total'],['l-count','count'],['l-pages','pages'],['l-elang','elang'],['l-nlang','nlang'],['l-rlang','rlang'],['l-scan','scan'],['l-sign','sign'],
+  ['st-h','stH'],['st-hint','stHint'],['l-subj','subj'],['l-grade','grade'],['l-title','etitle'],['l-total','total'],['l-count','count'],['l-pages','pages'],['l-elang','elang'],['l-nlang','nlang'],['l-rlang','rlang'],['l-hasEssay','hasEssay'],['l-essayQ','essayQ'],['l-essayPts','essayPts'],['l-scan','scan'],['l-sign','sign'],
   ['ru-h','ruH'],['ru-hint','ruHint'],['rb-h','rbH'],['rb-hint','rbHint'],['cu-h','cuH'],['cu-hint','cuHint'],['sg-copy','copyP'],
   ['rs-h','rsH'],['rs-hint','rsHint'],['rs-go','calc'],['rs-sample','sample'],['sm-h','smH'],['sm-hint','smHint'],['l-w1','w1'],['l-w2','w2'],['l-w3','w3'],['sm-go','calc'],['sm-copy','copyT'],
   ['sd-h','sdH'],['sd-hint','sdHint'],['l-sd-names','sdNames'],['l-sd-grades','sdGrades'],['l-sd-links','sdLinks'],['cw-h','cwH'],['cw-hint','cwHint'],['cw-bag','cwBag'],['sd-go','make'],['sd-clear','clear']].forEach(([id,k])=>setText(id,t[k]));
@@ -591,7 +601,8 @@ function showTab(i){store('tab',i);PANELS.forEach((p,j)=>$(p).classList.toggle('
 function start(l){$('splash').style.display='none';$('app').style.display='block';applyLang(l);window.scrollTo(0,0)}
 
 $('logo1').src=$('logo2').src=LOGO_DATA;
-['grade','etitle','total','count','pages','sign'].forEach(k=>{const v=load('f_'+k,null);if(v!=null)$(k).value=v});
+['grade','etitle','total','count','pages','sign','essayQ','essayPts'].forEach(k=>{const v=load('f_'+k,null);if(v!=null)$(k).value=v});
+$('hasEssay').checked=!!load('hasEssay',false);
 $('custom').value=load('custom','');
 document.querySelectorAll('#splash [data-lang]').forEach(b=>b.addEventListener('click',()=>start(b.dataset.lang)));
 $('langsw').addEventListener('click',e=>{const b=e.target.closest('[data-lang]');if(b)applyLang(b.dataset.lang)});
@@ -600,7 +611,8 @@ $('tabs').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if
 $('hd-copy').addEventListener('click',()=>copyText($('hd-box').textContent,$('hd-copy'),T[lang].copy));
 $('subj').addEventListener('change',()=>{store('subj',$('subj').value);defaultRules();store('rules',ruleOn);renderRules()});
 ['elang','nlang','rlang','scan'].forEach(k=>$(k).addEventListener('change',()=>store(k,$(k).value)));
-['grade','etitle','total','count','pages','sign'].forEach(k=>$(k).addEventListener('input',()=>store('f_'+k,$(k).value)));
+['grade','etitle','total','count','pages','sign','essayQ','essayPts'].forEach(k=>$(k).addEventListener('input',()=>store('f_'+k,$(k).value)));
+$('hasEssay').addEventListener('change',()=>{store('hasEssay',$('hasEssay').checked);renderRules()});
 $('custom').addEventListener('input',()=>store('custom',$('custom').value));
 $('rules').addEventListener('change',e=>{const r=e.target.dataset.rule;if(r){ruleOn[r]=e.target.checked;store('rules',ruleOn);if(r==='stages')renderCW()}});
 $('cw').addEventListener('input',e=>{const k=e.target.dataset.cw;if(!k)return;cw[k]=Math.max(0,Number(e.target.value)||0);store('cw',cw);cwPill();const i=document.querySelector('[data-rule="stages"]');if(i)i.nextElementSibling.textContent=ruleText('stages')});
